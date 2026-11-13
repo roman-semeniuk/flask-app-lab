@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% from 'includes/_render_field.html' import render_field %}
 
 {% block content %}
 <div class="container py-4 resume-container">
@@ -21,26 +22,16 @@
 
     <section class="section-card">
         <h2 class="h4 fw-bold text-dark border-bottom pb-2 mb-3">Зворотний зв'язок</h2>
-        <form action="#" method="get">
-            <div class="row g-3 mb-3">
-                <div class="col-md-6">
-                    <label for="name" class="form-label">Ваше ім'я</label>
-                    <input type="text" class="form-control" id="name" placeholder="Іван" required>
-                </div>
-                <div class="col-md-6">
-                    <label for="email" class="form-label">Електронна пошта</label>
-                    <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
-                </div>
+        <form action="{{ url_for('contacts') }}" method="post" novalidate>
+            {{ form.hidden_tag() }}
+            {{ render_field(form.name, placeholder="Введіть ім'я") }}
+            {{ render_field(form.email, placeholder="name@example.com") }}
+            {{ render_field(form.phone, placeholder="+380XXXXXXXXX") }}
+            {{ render_field(form.subject) }}
+            {{ render_field(form.message, rows=4, placeholder="Ваше повідомлення...") }}
+            <div class="d-grid gap-2">
+                {{ form.submit(class="btn btn-primary") }}
             </div>
-            <div class="mb-3">
-                <label for="subject" class="form-label">Тема</label>
-                <input type="text" class="form-control" id="subject" placeholder="Тема повідомлення" required>
-            </div>
-            <div class="mb-3">
-                <label for="message" class="form-label">Повідомлення</label>
-                <textarea class="form-control" id="message" rows="4" placeholder="Ваше повідомлення..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Надіслати</button>
         </form>
     </section>
 </div>
