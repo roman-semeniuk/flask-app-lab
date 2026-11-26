@@ -1,7 +1,6 @@
 import logging
 from pathlib import Path
 from flask import request, redirect, url_for, render_template, flash
-from app import app
 from .forms import ContactForm
 
 log_dir = Path("logs")
@@ -16,34 +15,32 @@ if not contact_logger.handlers:
     contact_logger.setLevel(logging.INFO)
 
 
-@app.route("/")
-def main():
-    return redirect(url_for("home"))
+def init_routes(app):
+    @app.route("/")
+    def main():
+        return redirect(url_for("home"))
 
+    @app.route("/homepage")
+    def home():
+        agent = request.user_agent
+        return render_template("homepage.html", title="Головна", agent=agent)
 
-@app.route("/homepage")
-def home():
-    agent = request.user_agent
-    return render_template("homepage.html", title="Головна", agent=agent)
+    @app.route("/resume")
+    def resume():
+        return render_template("resume.html", title="Резюме")
 
+    @app.route("/contacts", methods=["GET", "POST"])
+    def contacts():
+        form = ContactForm()
+        if form.validate_on_submit():
+            contact_logger.info(
+                f"Ім'я: {form.name.data} | Email: {form.email.data} | Телефон: {form.phone.data} | "
+                f"Тема: {form.subject.data} | Повідомлення: {form.message.data}"
+            )
+            flash("Ваше повідомлення успішно надіслано та збережено!", "success")
+            return redirect(url_for("contacts"))
 
-@app.route("/resume")
-def resume():
-    return render_template("resume.html", title="Резюме")
+        if request.method == "POST":
+            flash("Помилка при заповненні форми. Перевірте введені дані.", "danger")
 
-
-@app.route("/contacts", methods=["GET", "POST"])
-def contacts():
-    form = ContactForm()
-    if form.validate_on_submit():
-        contact_logger.info(
-            f"Ім'я: {form.name.data} | Email: {form.email.data} | Телефон: {form.phone.data} | "
-            f"Тема: {form.subject.data} | Повідомлення: {form.message.data}"
-        )
-        flash("Ваше повідомлення успішно надіслано та збережено!", "success")
-        return redirect(url_for("contacts"))
-
-    if request.method == "POST":
-        flash("Помилка при заповненні форми. Перевірте введені дані.", "danger")
-
-    return render_template("contacts.html", title="Контакти", form=form)
+        return render_template("contacts.html", title="Контакти", form=form)
