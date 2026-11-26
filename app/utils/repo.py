@@ -19,13 +19,16 @@ CATEGORIES = [
 class ProductRepository:
     def __init__(self, db_path=None):
         self._default_db_path = db_path or DEFAULT_DB_PATH
+        self._db_instances = {}
 
     def _get_db(self):
         try:
-            path = current_app.config.get("PRODUCTS_DB_PATH", self._default_db_path)
+            path = str(current_app.config.get("PRODUCTS_DB_PATH", self._default_db_path))
         except RuntimeError:
-            path = self._default_db_path
-        return TinyDB(path)
+            path = str(self._default_db_path)
+        if path not in self._db_instances:
+            self._db_instances[path] = TinyDB(path)
+        return self._db_instances[path]
 
     def _get_table(self):
         db = self._get_db()
@@ -101,6 +104,11 @@ class ProductRepository:
         table = self._get_table()
         item = Query()
         return table.remove(item.id == product_id)
+
+    def close(self):
+        for db in list(self._db_instances.values()):
+            db.close()
+        self._db_instances.clear()
 
 
 product_repo = ProductRepository()
