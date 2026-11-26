@@ -1,17 +1,19 @@
-# Lab 3 screenshots #
+# Lab 5 screenshots #
 
-## Homepage: ##
-<img width="1919" height="972" alt="webPy3 1" src="https://github.com/user-attachments/assets/6c2e5017-a1f2-4f8c-aa47-a19c1440dbd8" />
+## Contact form: ##
+<img width="1919" height="1021" alt="Знімок екрана 2026-11-26 141634" src="https://github.com/user-attachments/assets/e65317ed-7266-4707-9b4c-f52bad964ae0" />
 
-## НІ Admin age\no age: ##
-<img width="1727" height="952" alt="webPy3 2" src="https://github.com/user-attachments/assets/5b064713-02d0-4645-8853-e729a7942d70" />
+## Products catalog: ##
+<img width="1919" height="1018" alt="Знімок екрана 2026-11-26 141734" src="https://github.com/user-attachments/assets/c32d1eb9-30fa-4fa0-b00d-736a40389e1b" />
 
-<img width="1728" height="949" alt="webPy3 3" src="https://github.com/user-attachments/assets/582006f4-8966-4f16-9f5b-6ed5497fec25" />
+## Add product form: ##
+<img width="1919" height="1018" alt="Знімок екрана 2026-11-26 141011" src="https://github.com/user-attachments/assets/565dd8c4-bd7a-4942-8ba9-d94ad2669d8d" />
 
-## Products\products detailed: ##
-<img width="1723" height="955" alt="webPy3 4" src="https://github.com/user-attachments/assets/1037e06f-a0da-42e5-8f2e-c95c9e6000f6" />
+## Product details & edit: ##
+<img width="1919" height="948" alt="Знімок екрана 2026-11-26 141144" src="https://github.com/user-attachments/assets/927161c3-8d26-4394-bbc4-785d43f445a5" />
 
-<img width="1719" height="956" alt="webPy3 5" src="https://github.com/user-attachments/assets/8cee25f2-83d5-4446-8c60-34fa28396675" />
+<img width="1919" height="1014" alt="Знімок екрана 2026-11-26 141132" src="https://github.com/user-attachments/assets/ce28da18-ace0-4a95-b4f5-cb30846dc84c" />
 
 ## Unittests: ##
-<img width="1098" height="337" alt="webPy3 6" src="https://github.com/user-attachments/assets/8563ba39-c153-4e39-8983-ba96e1186b05" />
+<img width="1163" height="245" alt="Знімок екрана 2026-11-26 141216" src="https://github.com/user-attachments/assets/b6b62b7f-7c70-4e64-9ae3-0d0ab1faac61" />
+
