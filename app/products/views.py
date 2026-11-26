@@ -62,3 +62,45 @@ def create_product():
         flash("Помилка при заповненні форми. Перевірте введені дані.", "danger")
 
     return render_template("create_product.html", form=form, title="Додати товар")
+
+
+@products_bp.route("/products/<int:id>/edit", methods=["GET", "POST"], endpoint="edit_product")
+@products_bp.route("/<int:id>/edit", methods=["GET", "POST"])
+def edit_product(id):
+    product = product_repo.get_by_id(id)
+    if product is None:
+        abort(404)
+
+    form = ProductForm(data=product) if request.method == "GET" else ProductForm()
+    if form.validate_on_submit():
+        image_path = product.get("image", "")
+        if form.image.data and getattr(form.image.data, "filename", None):
+            image_path = save_image(form.image.data)
+
+        product_data = {
+            "name": form.name.data,
+            "content": form.content.data,
+            "price": float(form.price.data),
+            "category": form.category.data,
+            "quantity": int(form.quantity.data),
+            "image": image_path
+        }
+        product_repo.update(id, product_data)
+        flash("Товар успішно оновлено!", "success")
+        return redirect(url_for(".detail_product", id=id))
+
+    if request.method == "POST":
+        flash("Помилка при заповненні форми. Перевірте введені дані.", "danger")
+
+    return render_template("edit_product.html", form=form, product=product, title=f"Редагування: {product['name']}")
+
+
+@products_bp.route("/products/<int:id>/delete", methods=["POST"], endpoint="delete_product")
+@products_bp.route("/<int:id>/delete", methods=["POST"])
+def delete_product(id):
+    product = product_repo.get_by_id(id)
+    if product is None:
+        abort(404)
+    product_repo.delete(id)
+    flash("Товар успішно видалено!", "success")
+    return redirect(url_for(".get_products"))
