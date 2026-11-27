@@ -1,19 +1,38 @@
-# Lab 5 screenshots #
+# Lab 6 screenshots #
 
-## Contact form: ##
-<img width="1919" height="1021" alt="Знімок екрана 2026-11-26 141634" src="https://github.com/user-attachments/assets/e65317ed-7266-4707-9b4c-f52bad964ae0" />
+## 404 error page: ##
+<img width="1200" alt="404 page" src="https://github.com/user-attachments/assets/d5b00bfe-2b99-4972-9a01-ab659db3d1bd" />
 
-## Products catalog: ##
-<img width="1919" height="1018" alt="Знімок екрана 2026-11-26 141734" src="https://github.com/user-attachments/assets/c32d1eb9-30fa-4fa0-b00d-736a40389e1b" />
+## Flask shell (ORM operations): ##
+<img width="600" alt="shell commands" src="https://github.com/user-attachments/assets/baac08a4-a381-4f71-857d-f19319b389d8" />
 
-## Add product form: ##
-<img width="1919" height="1018" alt="Знімок екрана 2026-11-26 141011" src="https://github.com/user-attachments/assets/565dd8c4-bd7a-4942-8ba9-d94ad2669d8d" />
+## Flask-Migrate commands: ##
+<img width="1000" alt="flask migrate db" src="https://github.com/user-attachments/assets/a66ff6a9-d172-4519-a276-b2b5a39da9c7" />
 
-## Product details & edit: ##
-<img width="1919" height="948" alt="Знімок екрана 2026-11-26 141144" src="https://github.com/user-attachments/assets/927161c3-8d26-4394-bbc4-785d43f445a5" />
+## SQLite database table: ##
+<img width="1000" alt="db table" src="https://github.com/user-attachments/assets/28f22b9c-d7b5-4325-a938-f96d03869197" />
 
-<img width="1919" height="1014" alt="Знімок екрана 2026-11-26 141132" src="https://github.com/user-attachments/assets/ce28da18-ace0-4a95-b4f5-cb30846dc84c" />
+<img width="1000" alt="db table inserts" src="https://github.com/user-attachments/assets/8116d602-500f-4106-aaa3-d3936e7a1588" />
 
-## Unittests: ##
-<img width="1163" height="245" alt="Знімок екрана 2026-11-26 141216" src="https://github.com/user-attachments/assets/b6b62b7f-7c70-4e64-9ae3-0d0ab1faac61" />
+## Add post form: ##
+<img width="1200" alt="add post" src="https://github.com/user-attachments/assets/96210683-2bbf-45d2-b922-26decf02aa3f" />
+
+## All posts list: ##
+<img width="1200" alt="post list" src="https://github.com/user-attachments/assets/07f403d6-d923-4525-b773-429d8a92ee60" />
+
+## Edit post form: ##
+<img width="1200" alt="post edit" src="https://github.com/user-attachments/assets/8131b4ee-7d1a-44cd-8cbf-fd11327d1d5c" />
+
+## Delete post confirmation: ##
+<img width="1200" alt="post delete" src="https://github.com/user-attachments/assets/f6178ea5-7dd7-44e6-8c5e-88e193e33ed7" />
+
+## Unittests (test driven dev): ##
+
+## fail:
+<img width="800" alt="unittest fail" src="https://github.com/user-attachments/assets/ee093314-886a-4b52-b28a-8976a9083b9f" />
+
+## success:
+<img width="800" alt="unittest success" src="https://github.com/user-attachments/assets/d9ad3b0a-8137-48e3-859b-91325291409f" />
+
+
 
