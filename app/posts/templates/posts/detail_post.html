@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('posts.static', filename='css/posts.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-primary">{{ post.category or 'other' }}</span>
+                    <small class="text-muted">{{ post.posted.strftime('%d.%m.%Y %H:%M') }}</small>
+                </div>
+                <h1 class="h2 fw-bold mb-2">{{ post.title }}</h1>
+                <p class="text-muted mb-4">Автор: <strong>{{ post.author or 'Anonymous' }}</strong></p>
+                <hr>
+                <div class="post-content fs-5 mb-4">{{ post.content }}</div>
+                <div class="d-flex gap-2 pt-3 border-top">
+                    <a href="{{ url_for('posts.update_post', id=post.id) }}" class="btn btn-warning">Edit</a>
+                    <a href="{{ url_for('posts.delete_post', id=post.id) }}" class="btn btn-danger">Delete</a>
+                    <a href="{{ url_for('posts.all_posts') }}" class="btn btn-outline-secondary ms-auto">До списку постів</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

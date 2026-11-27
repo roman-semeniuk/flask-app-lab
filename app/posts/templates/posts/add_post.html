@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% from 'includes/_render_field.html' import render_field %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4">
+                <h1 class="h3 fw-bold text-dark border-bottom pb-2 mb-4">{{ heading }}</h1>
+                <form action="" method="post" novalidate>
+                    {{ form.hidden_tag() }}
+                    {{ render_field(form.title, placeholder="Введіть заголовок поста") }}
+                    {{ render_field(form.content, placeholder="Введіть текст поста...") }}
+                    {{ render_field(form.is_active) }}
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ render_field(form.publish_date) }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ render_field(form.category) }}
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 pt-3 border-top mt-3">
+                        {{ form.submit(class="btn btn-primary") }}
+                        {% if post is defined and post %}
+                            <a href="{{ url_for('posts.detail_post', id=post.id) }}" class="btn btn-outline-secondary">Скасувати</a>
+                        {% else %}
+                            <a href="{{ url_for('posts.all_posts') }}" class="btn btn-outline-secondary">Повернутися до постів</a>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
