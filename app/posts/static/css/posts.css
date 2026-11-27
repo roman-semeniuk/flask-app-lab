@@ -1,0 +1,32 @@
+.posts-heading {
+    background-color: #eef4ff;
+    border-left: 5px solid #0d6efd;
+    padding: 0.65rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.post-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.12);
+}
+
+.post-card-img {
+    height: 170px;
+    object-fit: cover;
+    background-color: #f1f5f9;
+}
+
+.post-content {
+    white-space: pre-line;
+    line-height: 1.7;
+    color: #334155;
+}
